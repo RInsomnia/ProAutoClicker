@@ -11,7 +11,17 @@
 
 [**دانلود**](../../releases/latest) · [English](README.md) · [گزارش مشکل](../../issues/new/choose) · [تغییرات نسخه‌ها](CHANGELOG.md)
 
+![Release](https://img.shields.io/github/v/release/RInsomnia/ProAutoClicker)
+![Downloads](https://img.shields.io/github/downloads/RInsomnia/ProAutoClicker/total)
+![Build](https://img.shields.io/github/actions/workflow/status/RInsomnia/ProAutoClicker/build.yml?label=build)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 <img src="docs/screenshot.png" width="760" alt="Pro Auto Clicker">
+
+<img src="docs/demo.gif" width="760" alt="Demo">
+
+<sub>نمایش: ضبط تایپ در Notepad و سپس ۵ بار اجرای پشت‌سرهم با شمارنده زنده در گوشه صفحه.</sub>
 
 </div>
 
@@ -34,6 +44,20 @@
 
 > **SmartScreen ویندوز** ممکن است به‌خاطر نداشتن امضای دیجیتال هشدار بدهد. روی **More info ← Run anyway** بزنید.
 > **آنتی‌ویروس‌ها** گاهی ابزارهای شبیه‌سازی موس و کیبورد را اشتباهی مشکوک می‌دانند. بخش [عیب‌یابی](#عیب‌یابی) را ببینید. می‌توانید برنامه را در چند ثانیه [خودتان هم بسازید](#ساخت-از-روی-سورس).
+
+## آیا امن است؟
+
+Pro Auto Clicker ورودی موس و کیبورد را شبیه‌سازی می‌کند. بعضی بدافزارها هم همین کار را می‌کنند، برای همین چند موتور آنتی‌ویروس ممکن است هر ابزاری از این نوع را اشتباهی مشکوک بدانند. فقط به حرف ما اعتماد نکنید، همه‌چیز قابل بررسی است:
+
+- **کد را بخوانید.** کل برنامه چند فایل کوچک در پوشه [`src/`](src) است و هیچ اتصال اینترنتی ندارد.
+- **خودتان بسازید.** `build.bat` را اجرا کنید (Visual Studio لازم نیست) و نتیجه را مقایسه کنید.
+- **هش را بررسی کنید.** هر نسخه SHA-256 فایل exe را در صفحه Release نوشته است. در PowerShell:
+  ```powershell
+  Get-FileHash .\ProAutoClicker-v1.1.0.exe -Algorithm SHA256
+  ```
+- **اسکن عمومی را ببینید.** فایل exe نسخه ۱.۱.۰ در [VirusTotal](https://www.virustotal.com/gui/file/33f8f3418ae4171ae118f26bf4b3772e117eff5c29409cb86d4417316daf0e59): هنگام اسکن ما، ۲ موتور از ۶۹ موتور هشدار دادند (هر دو از نوع «حدس هوشمند» یادگیری ماشین) و بقیه فایل را سالم اعلام کردند. نتایج ممکن است با گذشت زمان تغییر کند.
+
+اگر آنتی‌ویروس شما فایل را مسدود کرد، برای آن استثنا (Exclusion) تعریف کنید یا از روی سورس بسازید.
 
 ## شروع سریع
 
@@ -127,6 +151,9 @@ build.bat
 - [x] نمایش لحظه‌ای پیشرفت، فاصله تکرار اختیاری، آیکون تری
 - [ ] ویرایش رویدادهای ضبط‌شده (حذف / تغییر تأخیر)
 - [ ] نسخه اندروید (پروژه جداگانه)
+
+## حمایت از پروژه
+رایگان و متن‌باز است. اگر وقتتان را گرفت، یک ⭐ روی ریپازیتوری به دیده شدنش کمک می‌کند.
 
 ## مشارکت
 ایشو و پول‌ریکوئست پذیرفته می‌شود. فایل [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید.

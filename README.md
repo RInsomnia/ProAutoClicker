@@ -13,8 +13,15 @@ Record what you do once, then replay it on a schedule.
 ![Size](https://img.shields.io/badge/size-~70%20KB-brightgreen)
 ![No install](https://img.shields.io/badge/install-none%20(portable)-success)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Release](https://img.shields.io/github/v/release/RInsomnia/ProAutoClicker)
+![Downloads](https://img.shields.io/github/downloads/RInsomnia/ProAutoClicker/total)
+![Build](https://img.shields.io/github/actions/workflow/status/RInsomnia/ProAutoClicker/build.yml?label=build)
 
 <img src="docs/screenshot.png" width="760" alt="Pro Auto Clicker main window">
+
+<img src="docs/demo.gif" width="760" alt="Demo: record typing, then run it 5 times with the live counter">
+
+<sub>Demo: record typing in Notepad, then run it 5 times back-to-back with the live counter in the corner.</sub>
 
 </div>
 
@@ -37,6 +44,20 @@ Record what you do once, then replay it on a schedule.
 
 > **Windows SmartScreen** may say the app is unrecognized because it is not code-signed. Click **More info → Run anyway**.
 > **Antivirus** programs sometimes flag any tool that sends mouse and keyboard input. See [Troubleshooting](#troubleshooting). You can also [build it yourself](#build-from-source) in seconds.
+
+## Is it safe?
+
+Pro Auto Clicker simulates mouse and keyboard input. Some malware does the same, so a few antivirus engines may flag any tool like this by mistake. Don't just take our word for it, you can verify everything:
+
+- **Read the code.** The whole program is a few small files in [`src/`](src). It makes no network connections.
+- **Build it yourself.** Run `build.bat` (no Visual Studio needed) and compare.
+- **Check the hash.** Each release lists the SHA-256 of the exe. In PowerShell:
+  ```powershell
+  Get-FileHash .\ProAutoClicker-v1.1.0.exe -Algorithm SHA256
+  ```
+- **Check a public scan.** The v1.1.0 exe on [VirusTotal](https://www.virustotal.com/gui/file/33f8f3418ae4171ae118f26bf4b3772e117eff5c29409cb86d4417316daf0e59): when we scanned it, 2 of 69 engines flagged it (both machine-learning "heuristic" detections) and the rest reported it clean. Results can change over time.
+
+If your antivirus blocks the file, add an exclusion for it or build it from source.
 
 ## Quick start
 
@@ -142,6 +163,9 @@ build.bat       one-click build
 - [x] Live progress overlay, optional interval, tray icon
 - [ ] Edit recorded events (delete / change delays)
 - [ ] Android version (separate project)
+
+## Support the project
+It's free and open source. If it saves you time, a ⭐ on the repository helps others find it.
 
 ## Contributing
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
